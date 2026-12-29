@@ -1,0 +1,21 @@
+# Bootc Image Switcher – config shipped by a build.
+#   /usr/share/bootc-image-switcher/config.toml   (the image's)
+#   /etc/bootc-image-switcher/config.toml         (local override, wins)
+# Only images from this registry are offered, and only the ones listed here.
+registry = "ghcr.io/markus-peter"
+base     = "fedora"          # this build's base; list only images with the same base
+channels = ["dev", "testing", "stable"]
+# Optional: the command behind "Restart now" (shown once a new image is staged); a list of words,
+# no shell. Without it: ["systemctl", "reboot"].
+reboot_command = ["avola-power", "reboot"]
+
+[images]
+"avola-os-kde-tuxedo-dx"   = "Avola OS KDE · TUXEDO DX"
+"avola-os-kde-tuxedo-mini" = "Avola OS KDE · TUXEDO Mini"
+
+# Optional: follow the desktop's look. Without it the window keeps the desktop style's buttons.
+# roundness_file: a key=value file in the user's home; roundness_key: 0–100 (0 square, 100 round ends).
+[look]
+roundness_file    = "~/.local/state/avola/bar-buttons"     # Avola: written by the menu's Roundness slider
+roundness_key     = "radius"
+roundness_default = 100

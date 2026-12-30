@@ -110,23 +110,6 @@ def webapps():
     return res
 
 
-CLAUDE_ENTRY = APPS / "avola-claude.desktop"
-
-
-def claude_entry():
-    """Anthropic's installer adds no menu entry: without one, the app search does not find Claude Code."""
-    APPS.mkdir(parents=True, exist_ok=True)
-    CLAUDE_ENTRY.write_text("""[Desktop Entry]
-Type=Application
-Name=Claude Code
-GenericName=Claude in a terminal
-Exec=/usr/bin/bash /usr/share/avola/shell/claude-terminal.sh
-Icon=/usr/share/avola/shell/icons/bar-chat.svg
-Categories=Development;
-StartupWMClass=avola-claude
-""")
-
-
 def claude_code():
     return (HOME / ".local/bin/claude").exists()
 
@@ -340,8 +323,6 @@ def install_one(key):
     elif m == "script" and w.get("check") == "claude":
         code = stream(["bash", "-c", f"set -o pipefail; curl -fsSL {w['url']} | bash"], key)
         code = 0 if claude_code() else (code or 1)
-        if code == 0:
-            claude_entry()
     elif m in ("appimage", "script", "npm", "quadlet", "flatpak-bundle"):
         fn = {"appimage": ways.install_appimage, "script": ways.install_script,
               "npm": ways.install_npm, "quadlet": ways.install_quadlet,
@@ -363,6 +344,10 @@ def install_one(key):
         return True
     say(key, "failed", ways.why(key, code))
     return False
+
+
+def every_app():
+    return [(slug(a["name"]), a) for p in catalogue()["pages"] if p["kind"] != "more" for a in p.get("apps", [])]
 
 
 def install(keys):
@@ -396,6 +381,7 @@ def install(keys):
                 if la and k in [slug(r) for r in la.get("requires", [])]:
                     say(later, "failed", ways.T("needs {app}, which did not install").format(app=a['name'] if a else k))
                     skip.add(later)
+    ways.tool_entries(every_app())
     return ok
 
 
@@ -463,7 +449,6 @@ def remove(kind, app_id, data=False):
         return ways.remove(kind, app_id, data)
     if kind == "claude-code":
         (HOME / ".local/bin/claude").unlink(missing_ok=True)
-        CLAUDE_ENTRY.unlink(missing_ok=True)
         shutil.rmtree(HOME / ".local/share/claude", ignore_errors=True)
         return 0
     print("can't remove this here")
@@ -526,13 +511,16 @@ def main(a):
     elif c == "install-flatpak" and len(a) > 1:
         sys.exit(0 if install_flatpak_ids(a[1:]) else 1)
     elif c == "remove" and len(a) >= 3:
-        sys.exit(remove(a[1], a[2], "--data" in a))
+        code = remove(a[1], a[2], "--data" in a)
+        ways.tool_entries(every_app())
+        sys.exit(code)
     elif c == "search" and len(a) > 1:
         out(search(" ".join(a[1:])))
     elif c == "logo" and len(a) == 4:
         logo(a[1], a[2], a[3])
     elif c == "update":                         # once a day (avola-app-update) – see ways.update_all
-        apps = [(slug(a["name"]), a) for p in catalogue()["pages"] for a in p.get("apps", [])]
+        apps = every_app()
+        ways.tool_entries(apps)
         for x in ways.update_all(find_app, apps):
             print(x)
     elif c == "update-settings" and len(a) == 1:

@@ -263,7 +263,8 @@ ApplicationWindow {
                     spacing: Math.round(36 * win.s)
                     Image {
                         source: win.logoPath
-                        Layout.preferredWidth: Math.round((win.welcomeOnly ? 380 : 300) * win.s)
+                        // smaller in a narrow window, so that the words fit
+                        Layout.preferredWidth: Math.min(Math.round((win.welcomeOnly ? 380 : 300) * win.s), Math.round(parent.width * 0.38))
                         Layout.preferredHeight: Layout.preferredWidth
                         sourceSize: Qt.size(512, 512)
                         fillMode: Image.PreserveAspectFit
@@ -305,6 +306,17 @@ ApplicationWindow {
                             Btn { text: qsTr("Your apps"); onClicked: { if (win.welcomeOnly) run(["welcome-done"], () => {}); win.welcomeOnly = false; win.goTo("mine"); } }
                         }
                         CheckBox {
+                            id: startBox
+                            indicator: Rectangle {
+                                x: startBox.leftPadding
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: Math.round(18 * win.s)
+                                height: width
+                                radius: Math.round(4 * win.s)
+                                color: startBox.checked ? sp.highlight : "transparent"
+                                border.color: startBox.checked ? sp.highlight : win.tint(sp.text, 0.5)
+                                Text { anchors.centerIn: parent; visible: startBox.checked; text: "\u2713"; color: sp.highlightedText; font.bold: true; font.pixelSize: Math.round(13 * win.s) }
+                            }
                             text: qsTr("Show at startup")
                             checked: win.atStartup
                             onToggled: { win.atStartup = checked; run(["startup", checked ? "on" : "off"], () => {}); }

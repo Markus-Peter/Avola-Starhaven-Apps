@@ -11,7 +11,8 @@
                                  home, brew, webapp, claude-code); --data also deletes its settings
   backend search <words>         Flathub search in the local AppStream data (the same Discover uses)
   backend logo <accent> <text> <out.svg>   the logo in the desktop's colours
-  backend welcome-done | welcome-state   the first-start welcome (opens by itself only once)
+  backend welcome-done | welcome-state   the first-start welcome (without the page menu)
+  backend startup-state | startup on|off  "Show at startup": open at every login
 
 Nothing here changes the system without the user's say: Flatpaks go through Flatpak's own prompt
 (as in Discover), everything else is installed into the home folder. Homebrew's first setup needs the
@@ -533,6 +534,14 @@ def main(a):
         (STATE / "ptla-welcome.done").write_text("")
     elif c == "welcome-state":
         print("done" if (STATE / "ptla-welcome.done").exists() else "new")
+    elif c == "startup-state":
+        print("off" if (STATE / "ptla-startup.off").exists() else "on")
+    elif c == "startup" and a[1:] in (["on"], ["off"]):
+        STATE.mkdir(parents=True, exist_ok=True)
+        if a[1] == "off":
+            (STATE / "ptla-startup.off").write_text("")
+        else:
+            (STATE / "ptla-startup.off").unlink(missing_ok=True)
     else:
         raise SystemExit(__doc__)
 

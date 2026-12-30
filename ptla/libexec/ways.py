@@ -558,6 +558,46 @@ def update_all(find_app, apps=()):
     return done + notes
 
 
+# --- command-line tools in the app search (Markus 2026-12-30) ------------------------------------
+# Homebrew, npm and most installer scripts add no menu entry, so the search never found these tools.
+SHELL = "/usr/share/avola/shell"
+PROGRAMS = {"borgbackup": "borg", "gemini-cli": "gemini"}          # where formula and program differ
+START = {"tmux", "podman-tui", "codex", "gemini", "opencode", "herdr", "hermes"}   # the others show their help
+
+
+def tool_program(w):
+    """The program of a command-line tool, None for apps that bring their own menu entry."""
+    m = w.get("method")
+    if m == "brew":
+        return BREW_BIN / PROGRAMS.get(w["formula"], w["formula"])
+    if m == "npm" or (m == "script" and w.get("check") and not w.get("path")):
+        return HOME / ".local/bin" / w["check"]
+    return None
+
+
+def tool_entries(apps):
+    """An entry for every such tool that is installed, none for the others. apps: [(key, app)] of the catalogue."""
+    for key, a in apps:
+        program = tool_program(a.get("way") or {})
+        if not program:
+            continue
+        claude = program.name == "claude"
+        name = "avola-claude" if claude else f"ptla-tool-{key}"
+        f = APPS / f"{name}.desktop"
+        if not program.exists():
+            f.unlink(missing_ok=True)
+            continue
+        cmd = f"{SHELL}/claude-terminal.sh" if claude else \
+            f"{SHELL}/tool-terminal.sh {name} {program} {'run' if program.name in START else 'help'}"
+        txt = ("[Desktop Entry]\nType=Application\n"
+               f"Name={a['name']}\nGenericName=Command-line tool\nComment={a.get('summary', '')}\n"
+               f"Exec=/usr/bin/bash {cmd}\nIcon={SHELL}/icons/app-{'chat' if claude else 'tool'}.svg\n"
+               f"Categories=Development;\nStartupWMClass={name}\nX-PTLA=tool\n")
+        APPS.mkdir(parents=True, exist_ok=True)
+        if not f.exists() or f.read_text() != txt:
+            f.write_text(txt)
+
+
 # --- official installer scripts ---------------------------------------------------------------
 def expand(p):
     return Path(os.path.expanduser(p)) if p else None

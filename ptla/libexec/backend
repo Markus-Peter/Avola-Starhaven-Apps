@@ -346,6 +346,10 @@ def install_one(key):
     return False
 
 
+def every_app():
+    return [(slug(a["name"]), a) for p in catalogue()["pages"] if p["kind"] != "more" for a in p.get("apps", [])]
+
+
 def install(keys):
     # what an app needs goes first (Homebrew before Ollama)
     order = []
@@ -377,6 +381,7 @@ def install(keys):
                 if la and k in [slug(r) for r in la.get("requires", [])]:
                     say(later, "failed", ways.T("needs {app}, which did not install").format(app=a['name'] if a else k))
                     skip.add(later)
+    ways.tool_entries(every_app())
     return ok
 
 
@@ -506,13 +511,16 @@ def main(a):
     elif c == "install-flatpak" and len(a) > 1:
         sys.exit(0 if install_flatpak_ids(a[1:]) else 1)
     elif c == "remove" and len(a) >= 3:
-        sys.exit(remove(a[1], a[2], "--data" in a))
+        code = remove(a[1], a[2], "--data" in a)
+        ways.tool_entries(every_app())
+        sys.exit(code)
     elif c == "search" and len(a) > 1:
         out(search(" ".join(a[1:])))
     elif c == "logo" and len(a) == 4:
         logo(a[1], a[2], a[3])
     elif c == "update":                         # once a day (avola-app-update) – see ways.update_all
-        apps = [(slug(a["name"]), a) for p in catalogue()["pages"] for a in p.get("apps", [])]
+        apps = every_app()
+        ways.tool_entries(apps)
         for x in ways.update_all(find_app, apps):
             print(x)
     elif c == "update-settings" and len(a) == 1:

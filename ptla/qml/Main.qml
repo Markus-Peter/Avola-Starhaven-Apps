@@ -56,6 +56,7 @@ ApplicationWindow {
     property string logoPath: ""
     property int page: 0                   // index into pageList
     property bool welcomeOnly: false       // the first start: no menu yet
+    property bool atStartup: true          // opens at every login
     property var jobs: ({})
     property var lineBuf: ({})
 
@@ -147,6 +148,7 @@ ApplicationWindow {
     }
     Component.onCompleted: {
         refresh();
+        run(["startup-state"], (code, text) => { if (code === 0) atStartup = text.trim() === "on"; });
         run(["welcome-state"], (code, text) => { welcomeOnly = text.trim() === "new" && !startPage; });
         run(["update-settings"], (code, text) => { try { upd = JSON.parse(text); } catch (e) {} });
     }
@@ -301,6 +303,11 @@ ApplicationWindow {
                                 }
                             }
                             Btn { text: qsTr("Your apps"); onClicked: { if (win.welcomeOnly) run(["welcome-done"], () => {}); win.welcomeOnly = false; win.goTo("mine"); } }
+                        }
+                        CheckBox {
+                            text: qsTr("Show at startup")
+                            checked: win.atStartup
+                            onToggled: { win.atStartup = checked; run(["startup", checked ? "on" : "off"], () => {}); }
                         }
                     }
                 }

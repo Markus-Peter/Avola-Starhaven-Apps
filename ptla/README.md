@@ -16,7 +16,7 @@ Decisions and build notes: project doc `claude/welcome-helper-windows-apps-hando
 
 ### Version 1 – what it does
 - **Welcome** (first start: big logo in the desktop's accent, no menu; from then on the page menu is on the
-  left). Opens by itself only at the first login (`ptla --first-login` from the autostart entry exits once the
+  left). Opens at every login (`ptla --startup`) until "Show at startup" on its first page is unticked. The KDE system: only at the first login (`ptla --first-login` from the autostart entry exits once the
   welcome was seen – `~/.local/state/avola/ptla-welcome.done`).
 - **The 15 groups** with every app: icon (Flathub's AppStream icon when the computer has it, else a letter tile),
   badge, one line, source, hover card (what, plus, minus, how). Nothing ticked by default.

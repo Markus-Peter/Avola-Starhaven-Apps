@@ -90,6 +90,12 @@ int main(int argc, char *argv[]) {
         if (st.isEmpty()) st = QDir::homePath() + QStringLiteral("/.local/state");
         if (QFile::exists(st + QStringLiteral("/avola/ptla-welcome.done"))) return 0;
     }
+    // --startup (the desktop, at every login): open unless "Show at startup" was unticked
+    if (app.arguments().contains(QStringLiteral("--startup"))) {
+        QString st = qEnvironmentVariable("XDG_STATE_HOME");
+        if (st.isEmpty()) st = QDir::homePath() + QStringLiteral("/.local/state");
+        if (QFile::exists(st + QStringLiteral("/avola/ptla-startup.off"))) return 0;
+    }
     // Plasma sets KDE's own style (org.kde.desktop); elsewhere Fusion, which follows the
     // desktop's colour palette. Colours are never set here.
     // One window only: a second start just asks the first one to come to the front.

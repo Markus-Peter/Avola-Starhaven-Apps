@@ -1271,74 +1271,6 @@
       "method": "flatpak",
       "id": "com.rawtherapee.RawTherapee"
      }
-    },
-    {
-     "name": "Pinta",
-     "recommended": false,
-     "badge": "",
-     "summary": "Simple paint",
-     "source": "Flathub",
-     "hover": {
-      "what": "Simple paint program.",
-      "pro": "Quick edits, easy to learn.",
-      "con": "Few advanced tools.",
-      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time under Your apps."
-     },
-     "way": {
-      "method": "flatpak",
-      "id": "com.github.PintaProject.Pinta"
-     }
-    },
-    {
-     "name": "Upscayl",
-     "recommended": false,
-     "badge": "",
-     "summary": "Makes images bigger and sharper",
-     "source": "Flathub",
-     "hover": {
-      "what": "Makes images bigger and sharper with AI.",
-      "pro": "Runs locally, private.",
-      "con": "Needs a GPU with Vulkan.",
-      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time under Your apps."
-     },
-     "way": {
-      "method": "flatpak",
-      "id": "org.upscayl.Upscayl"
-     }
-    },
-    {
-     "name": "Material Maker",
-     "recommended": false,
-     "badge": "",
-     "summary": "Procedural materials",
-     "source": "Flathub",
-     "hover": {
-      "what": "Creates textures and materials for 3D.",
-      "pro": "Node-based, exports to game engines.",
-      "con": "Niche tool.",
-      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time under Your apps."
-     },
-     "way": {
-      "method": "flatpak",
-      "id": "io.github.RodZill4.Material-Maker"
-     }
-    },
-    {
-     "name": "digiKam",
-     "recommended": false,
-     "badge": "",
-     "summary": "KDE's photo library.",
-     "source": "Flathub · verified",
-     "hover": {
-      "what": "KDE's photo library: faces, tags, maps, RAW and editing.",
-      "pro": "Handles huge collections, face recognition.",
-      "con": "Big app with many settings.",
-      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time under Your apps."
-     },
-     "way": {
-      "method": "flatpak",
-      "id": "org.kde.digikam"
-     }
     }
    ]
   },
@@ -1705,91 +1637,6 @@
      }
     },
     {
-     "name": "OpenSCAD",
-     "recommended": false,
-     "badge": "",
-     "summary": "Code-based 3D CAD",
-     "source": "Flathub",
-     "hover": {
-      "what": "3D models written as code.",
-      "pro": "Precise, easy to change with numbers.",
-      "con": "You write code instead of drawing.",
-      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time under Your apps."
-     },
-     "way": {
-      "method": "flatpak",
-      "id": "org.openscad.OpenSCAD"
-     }
-    },
-    {
-     "name": "Sweet Home 3D",
-     "recommended": false,
-     "badge": "",
-     "summary": "Interior design",
-     "source": "Flathub",
-     "hover": {
-      "what": "Plan rooms and furniture in 2D, see them in 3D.",
-      "pro": "Easy, big furniture library.",
-      "con": "Not for technical drawings.",
-      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time under Your apps."
-     },
-     "way": {
-      "method": "flatpak",
-      "id": "com.sweethome3d.Sweethome3d"
-     }
-    },
-    {
-     "name": "SolveSpace",
-     "recommended": false,
-     "badge": "",
-     "summary": "Parametric 2D/3D CAD",
-     "source": "Flathub",
-     "hover": {
-      "what": "Small parametric 2D/3D CAD.",
-      "pro": "Tiny and fast.",
-      "con": "Limited for big projects.",
-      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time under Your apps."
-     },
-     "way": {
-      "method": "flatpak",
-      "id": "com.solvespace.SolveSpace"
-     }
-    },
-    {
-     "name": "Dune 3D",
-     "recommended": false,
-     "badge": "",
-     "summary": "Parametric 3D CAD",
-     "source": "Flathub",
-     "hover": {
-      "what": "New parametric 3D CAD.",
-      "pro": "Simple and fast.",
-      "con": "Young project.",
-      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time under Your apps."
-     },
-     "way": {
-      "method": "flatpak",
-      "id": "org.dune3d.dune3d"
-     }
-    },
-    {
-     "name": "LeoCAD",
-     "recommended": false,
-     "badge": "",
-     "summary": "LEGO CAD",
-     "source": "Flathub",
-     "hover": {
-      "what": "Build virtual LEGO models.",
-      "pro": "Huge LEGO parts library.",
-      "con": "LEGO only.",
-      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time under Your apps."
-     },
-     "way": {
-      "method": "flatpak",
-      "id": "org.leocad.LeoCAD"
-     }
-    },
-    {
      "name": "SolidCraft",
      "recommended": false,
      "badge": "New · built with AI",
@@ -2017,57 +1864,6 @@
       "method": "flatpak",
       "id": "com.spotify.Client"
      }
-    },
-    {
-     "name": "Mixxx",
-     "recommended": false,
-     "badge": "",
-     "summary": "DJ software.",
-     "source": "Flathub · verified",
-     "hover": {
-      "what": "DJ software that works with most DJ controllers.",
-      "pro": "Professional features, free.",
-      "con": "Some controllers need a mapping.",
-      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time under Your apps."
-     },
-     "way": {
-      "method": "flatpak",
-      "id": "org.mixxx.Mixxx"
-     }
-    },
-    {
-     "name": "MuseScore",
-     "recommended": false,
-     "badge": "",
-     "summary": "Write and play sheet music.",
-     "source": "Flathub",
-     "hover": {
-      "what": "Write, play and print sheet music.",
-      "pro": "The best free notation app; huge score library online.",
-      "con": "The Flatpak is built by the community, not by MuseScore.",
-      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time under Your apps."
-     },
-     "way": {
-      "method": "flatpak",
-      "id": "org.musescore.MuseScore"
-     }
-    },
-    {
-     "name": "Blanket",
-     "recommended": false,
-     "badge": "",
-     "summary": "Background sounds for focus and sleep.",
-     "source": "Flathub · verified",
-     "hover": {
-      "what": "Background sounds like rain, café and waves.",
-      "pro": "Simple and calming; mix your own sounds.",
-      "con": "Just sounds – nothing more.",
-      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time under Your apps."
-     },
-     "way": {
-      "method": "flatpak",
-      "id": "com.rafaelmardojai.Blanket"
-     }
     }
    ]
   },
@@ -2147,23 +1943,6 @@
      }
     },
     {
-     "name": "KDE ISO Image Writer",
-     "recommended": false,
-     "badge": "",
-     "summary": "KDE's own tool to write an ISO to a USB stick.",
-     "source": "Flathub · verified",
-     "hover": {
-      "what": "Writes a system image (ISO) to a USB stick, in KDE's look.",
-      "pro": "Simple: pick the ISO, pick the stick, write.",
-      "con": "Can't repair or empty a stick: there is no button for it. To use the stick for files again, format it with a disk tool such as KDE Partition Manager.",
-      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time under Your apps."
-     },
-     "way": {
-      "method": "flatpak",
-      "id": "org.kde.isoimagewriter"
-     }
-    },
-    {
      "name": "fastfetch",
      "recommended": false,
      "badge": "",
@@ -2191,7 +1970,7 @@
      "hover": {
       "what": "`wl-copy` and `wl-paste`: use the clipboard from scripts and the terminal.",
       "pro": "Pipe any output into the clipboard.",
-      "con": "Command line only – Klipper stays the desktop clipboard.",
+      "con": "Command line only – the clipboard history is Super+Ctrl+V.",
       "how": "Part of every Avola image (Fedora's package, since 45.20261222.0) – nothing to install. Also Voxtype's fallback for dictation."
      },
      "way": {

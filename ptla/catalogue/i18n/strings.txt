@@ -6,7 +6,7 @@ Flathub · verified
 Chromium-based browser with a built-in blocker for ads and trackers.
 Fast; blocks ads with no add-on; Chrome extensions work.
 Ships its own crypto wallet and rewards – easy to switch off.
-Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover.
+Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time under Your apps.
 Firefox-based browser with vertical tabs and split view
 Firefox-based browser with a calm, modern layout.
 Vertical tabs, split view and workspaces built in.
@@ -24,7 +24,7 @@ Flathub
 Google's own browser.
 Best compatibility; Google account sync.
 Closed source; sends data to Google.
-Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover.
+Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time under Your apps.
 Open-source base of Google Chrome
 The open-source base of Google Chrome.
 Open source, Chrome-compatible.
@@ -303,22 +303,6 @@ Many modules to learn.
 RAW photo editing.
 Very good detail and colour tools.
 No photo library.
-Simple paint
-Simple paint program.
-Quick edits, easy to learn.
-Few advanced tools.
-Makes images bigger and sharper
-Makes images bigger and sharper with AI.
-Runs locally, private.
-Needs a GPU with Vulkan.
-Procedural materials
-Creates textures and materials for 3D.
-Node-based, exports to game engines.
-Niche tool.
-KDE's photo library.
-KDE's photo library: faces, tags, maps, RAW and editing.
-Handles huge collections, face recognition.
-Big app with many settings.
 ArtCraft
 New, built with AI, early development
 ArtCraft is a new suite of creative and office apps – photo, vector, video, design, documents and CAD. It was built with heavy help from AI and is in early development: try it out and have fun, but expect missing features and bugs, and keep important work in proven apps for now. PTLA-portal installs each app from ArtCraft's GitHub releases; the ArtCraft Launcher is optional.
@@ -378,25 +362,6 @@ Only for electronics.
 2D drawings and plans.
 Light, DXF native.
 2D only; DWG support limited.
-Code-based 3D CAD
-3D models written as code.
-Precise, easy to change with numbers.
-You write code instead of drawing.
-Interior design
-Plan rooms and furniture in 2D, see them in 3D.
-Easy, big furniture library.
-Not for technical drawings.
-Parametric 2D/3D CAD
-Small parametric 2D/3D CAD.
-Tiny and fast.
-Limited for big projects.
-New parametric 3D CAD.
-Simple and fast.
-Young project.
-LEGO CAD
-Build virtual LEGO models.
-Huge LEGO parts library.
-LEGO only.
 New · built with AI
 Parametric 3D CAD, on the desktop or in the browser.
 GitHub release
@@ -411,6 +376,7 @@ New
 Parametric 3D CAD for parts and 3D printing.
 New parametric 3D CAD for parts and 3D printing.
 Imports STEP, IGES, STL and 3MF.
+Young project.
 3D printing
 Slicers turn a 3D model into a print job for your printer.
 Slicer for many printers
@@ -453,18 +419,6 @@ Music and podcast streaming
 Spotify's desktop app: music, podcasts and audiobooks, your playlists and Spotify Connect.
 The full app – offline downloads (Premium), media keys, plays to other devices.
 Closed source; the Flathub package is community-made, not by Spotify (it repackages Spotify's own Linux release).
-DJ software.
-DJ software that works with most DJ controllers.
-Professional features, free.
-Some controllers need a mapping.
-Write and play sheet music.
-Write, play and print sheet music.
-The best free notation app; huge score library online.
-The Flatpak is built by the community, not by MuseScore.
-Background sounds for focus and sleep.
-Background sounds like rain, café and waves.
-Simple and calming; mix your own sounds.
-Just sounds – nothing more.
 System tools
 Small helpers that keep your files in order. Gear Lever is already installed.
 Instant file-name search, like Everything.
@@ -483,10 +437,6 @@ Writes Avola, Fedora or any other ISO to a USB stick – and repairs sticks that
 Puts a system image (ISO) on a USB stick, so a computer can start and install from it. Can also download Fedora images itself.
 Repairs USB sticks with a high chance: a stick with a system image (ISO) on it often looks broken or tiny – "Restore" turns it back into one clean, empty drive (exFAT). Checks every stick it writes.
 Its makers test only Fedora images; other ISOs work but aren't checked by them. Writing erases everything on the stick.
-KDE's own tool to write an ISO to a USB stick.
-Writes a system image (ISO) to a USB stick, in KDE's look.
-Simple: pick the ISO, pick the stick, write.
-Can't repair or empty a stick: there is no button for it. To use the stick for files again, format it with a disk tool such as KDE Partition Manager.
 Shows your system at a glance in the terminal
 Prints the system's logo, version, CPU, GPU, memory and desktop in the terminal.
 Fast; nice for screenshots and support questions.
@@ -495,7 +445,7 @@ Part of every Avola image (Fedora's package) – nothing to install. Its look co
 Copy and paste from the command line (Wayland)
 `wl-copy` and `wl-paste`: use the clipboard from scripts and the terminal.
 Pipe any output into the clipboard.
-Command line only – Klipper stays the desktop clipboard.
+Command line only – the clipboard history is Super+Ctrl+V.
 Part of every Avola image (Fedora's package, since 45.20261222.0) – nothing to install. Also Voxtype's fallback for dictation.
 Set up gaming mice – buttons, DPI, lights
 Configures gaming mice from Logitech, Razer, SteelSeries and others: button mapping, DPI steps, LED colours.
@@ -766,7 +716,6 @@ More apps
 Search everything on Flathub – for apps that are not in Portal's lists.
 KDE's video editor
 Flathub · verified · 35,584 installs last month
-Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Portal or Discover.
 Video editor
 Flathub · verified · 15,134 installs last month
 An easy to use, quick to learn, and surprisingly powerful video editor
@@ -788,7 +737,7 @@ needs Avola's avola-brew
 needs Podman
 Flatpak is not installed
 not in the catalogue
-needs a terminal (Konsole)
+needs a terminal (kitty)
 needs Homebrew first
 not in this version of PTLA-portal
 No FUSE 2 on this system – the app unpacks itself at each start (a little slower)
